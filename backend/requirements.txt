@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pandas
+apscheduler
+websockets
+python-multipart
+requests
+scikit-learn
+Pydantic
