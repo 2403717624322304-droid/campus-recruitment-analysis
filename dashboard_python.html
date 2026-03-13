@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Data Visualization Dashboard (Python Generated)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        
+:root {
+    --bg-color: #0d1117;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --accent-blue: #58a6ff;
+    --accent-blue-hover: #3182ce;
+    --accent-purple: #8957e5;
+    --glass-bg: rgba(22, 27, 34, 0.7);
+    --glass-border: rgba(48, 54, 61, 0.6);
+    --card-bg: rgba(26, 30, 39, 0.85);
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    background-color: var(--bg-color); color: var(--text-primary);
+    font-family: var(--font-main); line-height: 1.6; min-height: 100vh;
+    background-image: radial-gradient(circle at 15% 50%, rgba(88, 166, 255, 0.05), transparent 25%),
+                      radial-gradient(circle at 85% 30%, rgba(137, 87, 229, 0.05), transparent 25%);
+}
+.dashboard-container { max-width: 1400px; margin: 0 auto; padding: 2rem; }
+.header { text-align: center; margin-bottom: 3rem; }
+.header h1 {
+    font-size: 2.5rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem;
+}
+.header p { color: var(--text-secondary); font-size: 1.1rem; }
+.metrics-row { display: flex; gap: 2rem; margin-bottom: 2rem; }
+.metric-card {
+    flex: 1; background: var(--card-bg); border: 1px solid var(--glass-border);
+    border-radius: 12px; padding: 1.5rem; text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.metric-card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2); border-color: rgba(88, 166, 255, 0.3); }
+.metric-card h3 { color: var(--text-secondary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+.metric-card p { font-size: 2.5rem; font-weight: 700; color: var(--text-primary); }
+.main-content { display: flex; flex-direction: column; gap: 2rem; }
+.glass-panel {
+    background: var(--glass-bg); backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border); border-radius: 16px; padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+.table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.table-header h2 { font-size: 1.5rem; font-weight: 600; }
+#search-input {
+    background: rgba(13, 17, 23, 0.6); border: 1px solid var(--glass-border);
+    color: var(--text-primary); padding: 0.75rem 1rem; border-radius: 8px;
+    font-family: var(--font-main); width: 300px;
+}
+#search-input:focus { outline: none; border-color: var(--accent-blue); box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.2); }
+.table-wrapper { overflow-x: auto; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(13, 17, 23, 0.3); }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+thead { background: rgba(30, 35, 45, 0.8); }
+th { padding: 1rem; font-weight: 600; color: var(--text-secondary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--glass-border); }
+td { padding: 1rem; border-bottom: 1px solid var(--glass-border); font-size: 0.95rem; }
+tbody tr:hover { background-color: rgba(255, 255, 255, 0.05); }
+
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="header">
+            <h1>Not Interested Students Dashboard</h1>
+            <p>Interactive overview by department (Generated with Python)</p>
+        </header>
+
+        <section class="metrics-row">
+            <div class="metric-card">
+                <h3>Total Students</h3>
+                <p>29</p>
+            </div>
+            <div class="metric-card">
+                <h3>Total Departments</h3>
+                <p>8</p>
+            </div>
+        </section>
+
+        <main class="main-content">
+            <div class="glass-panel">
+                <div>                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.4.0.min.js" integrity="sha256-KEmPoupLpFyGMyGAiOsiNDbKDKAvxXAn/W+oQa0ZAfk=" crossorigin="anonymous"></script>                <div id="department-bar-chart" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("department-bar-chart")) {                    Plotly.newPlot(                        "department-bar-chart",                        [{"customdata":[["B.E. CIVIL ENGINEERING"],["B.E. ELECTRONICS AND COMMUNICATION ENGINEERING"],["B.TECH. ARTIFICIAL INTELLIGENCE AND DATA SCIENCE"],["B.E. ELECTRICAL AND ELECTRONICS ENGINEERING"],["B.E. COMPUTER SCIENCE AND ENGINEERING"],["B.TECH. INFORMATION TECHNOLOGY"],["MASTER OF COMPUTER APPLICATION"],["MASTER OF BUSINESS ADMINISTRATION"]],"hovertemplate":"Number of Students=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":"#58a6ff","pattern":{"shape":""}},"name":"","orientation":"v","showlegend":false,"textposition":"auto","x":["B.E. CIVIL ENGINEERING","B.E. ELECTRONICS AND COMM...","B.TECH. ARTIFICIAL INTELL...","B.E. ELECTRICAL AND ELECT...","B.E. COMPUTER SCIENCE AND...","B.TECH. INFORMATION TECHN...","MASTER OF COMPUTER APPLIC...","MASTER OF BUSINESS ADMINI..."],"xaxis":"x","y":{"dtype":"i1","bdata":"BwUEBAQCAgE="},"yaxis":"y","type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":""},"tickangle":-45,"showgrid":false,"color":"#8b949e"},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Number of Students"},"showgrid":true,"gridcolor":"rgba(48, 54, 61, 0.4)","color":"#8b949e"},"legend":{"tracegroupgap":0},"title":{"text":"Not Interested Students by Department"},"barmode":"relative","font":{"family":"Inter","color":"#e6edf3","size":14},"margin":{"t":60,"b":120,"l":60,"r":20},"hoverlabel":{"font":{"family":"Inter","color":"#e6edf3"},"bgcolor":"#1a1e27","bordercolor":"rgba(48, 54, 61, 0.8)"},"plot_bgcolor":"rgba(0,0,0,0)","paper_bgcolor":"rgba(0,0,0,0)"},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div>
+            </div>
+
+            <div class="glass-panel">
+                <div class="table-header">
+                    <h2>Student List Directory</h2>
+                    <input type="text" id="search-input" placeholder="Search by name, roll, dept...">
+                </div>
+                <div class="table-wrapper">
+                    <table id='students-table'>
+<thead>
+<tr><th>S.No</th><th>Roll Number</th><th>Name of the Student</th><th>Department</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td><strong>71762208003</strong></td><td>ADITHYA B</td><td><span style='color:var(--text-secondary)'>B.TECH. ARTIFICIAL INTELLIGENCE AND DATA SCIENCE</span></td></tr>
+<tr><td>2</td><td><strong>71762208004</strong></td><td>AKASH BERA</td><td><span style='color:var(--text-secondary)'>B.TECH. ARTIFICIAL INTELLIGENCE AND DATA SCIENCE</span></td></tr>
+<tr><td>3</td><td><strong>71762208017</strong></td><td>GOWTHAM KUMAR S</td><td><span style='color:var(--text-secondary)'>B.TECH. ARTIFICIAL INTELLIGENCE AND DATA SCIENCE</span></td></tr>
+<tr><td>4</td><td><strong>71762208053</strong></td><td>SUJAI S</td><td><span style='color:var(--text-secondary)'>B.TECH. ARTIFICIAL INTELLIGENCE AND DATA SCIENCE</span></td></tr>
+<tr><td>5</td><td><strong>2403717663121059</strong></td><td>VINITH KUMAR V</td><td><span style='color:var(--text-secondary)'>MASTER OF BUSINESS ADMINISTRATION</span></td></tr>
+<tr><td>6</td><td><strong>71762203056</strong></td><td>TANUSHK B</td><td><span style='color:var(--text-secondary)'>B.E. ELECTRICAL AND ELECTRONICS ENGINEERING</span></td></tr>
+<tr><td>7</td><td><strong>71762203060</strong></td><td>VISHWA PANDIAN R</td><td><span style='color:var(--text-secondary)'>B.E. ELECTRICAL AND ELECTRONICS ENGINEERING</span></td></tr>
+<tr><td>8</td><td><strong>71762303208</strong></td><td>AKASH R</td><td><span style='color:var(--text-secondary)'>B.E. ELECTRICAL AND ELECTRONICS ENGINEERING</span></td></tr>
+<tr><td>9</td><td><strong>71762303210</strong></td><td>HARIHARAN R</td><td><span style='color:var(--text-secondary)'>B.E. ELECTRICAL AND ELECTRONICS ENGINEERING</span></td></tr>
+<tr><td>10</td><td><strong>71762207035</strong></td><td>RAJITHRA RJ</td><td><span style='color:var(--text-secondary)'>B.TECH. INFORMATION TECHNOLOGY</span></td></tr>
+<tr><td>11</td><td><strong>71762207051</strong></td><td>SUPRITHA NARAYANI I</td><td><span style='color:var(--text-secondary)'>B.TECH. INFORMATION TECHNOLOGY</span></td></tr>
+<tr><td>12</td><td><strong>71762205015</strong></td><td>DHARANI S</td><td><span style='color:var(--text-secondary)'>B.E. COMPUTER SCIENCE AND ENGINEERING</span></td></tr>
+<tr><td>13</td><td><strong>71762205047</strong></td><td>SHAKTHIVELAN</td><td><span style='color:var(--text-secondary)'>B.E. COMPUTER SCIENCE AND ENGINEERING</span></td></tr>
+<tr><td>14</td><td><strong>71762205053</strong></td><td>SRI SASTHA MS</td><td><span style='color:var(--text-secondary)'>B.E. COMPUTER SCIENCE AND ENGINEERING</span></td></tr>
+<tr><td>15</td><td><strong>71762205096</strong></td><td>PRINCY NIVETHA I</td><td><span style='color:var(--text-secondary)'>B.E. COMPUTER SCIENCE AND ENGINEERING</span></td></tr>
+<tr><td>16</td><td><strong>71762201003</strong></td><td>AKILA V</td><td><span style='color:var(--text-secondary)'>B.E. CIVIL ENGINEERING</span></td></tr>
+<tr><td>17</td><td><strong>71762201005</strong></td><td>AMITHASHRI V P</td><td><span style='color:var(--text-secondary)'>B.E. CIVIL ENGINEERING</span></td></tr>
+<tr><td>18</td><td><strong>71762201021</strong></td><td>JAYANTH J</td><td><span style='color:var(--text-secondary)'>B.E. CIVIL ENGINEERING</span></td></tr>
+<tr><td>19</td><td><strong>71762201032</strong></td><td>PAVITHRA M</td><td><span style='color:var(--text-secondary)'>B.E. CIVIL ENGINEERING</span></td></tr>
+<tr><td>20</td><td><strong>71762201034</strong></td><td>SAJUNU J</td><td><span style='color:var(--text-secondary)'>B.E. CIVIL ENGINEERING</span></td></tr>
+<tr><td>21</td><td><strong>71762201045</strong></td><td>SWETHA PRASAD N S</td><td><span style='color:var(--text-secondary)'>B.E. CIVIL ENGINEERING</span></td></tr>
+<tr><td>22</td><td><strong>71762301212</strong></td><td>SUJAN S</td><td><span style='color:var(--text-secondary)'>B.E. CIVIL ENGINEERING</span></td></tr>
+<tr><td>23</td><td><strong>717662222011</strong></td><td>GAYATHRI S</td><td><span style='color:var(--text-secondary)'>MASTER OF COMPUTER APPLICATION</span></td></tr>
+<tr><td>24</td><td><strong>717662222045</strong></td><td>YAMINI S</td><td><span style='color:var(--text-secondary)'>MASTER OF COMPUTER APPLICATION</span></td></tr>
+<tr><td>25</td><td><strong>71762204017</strong></td><td>JAGHADEEP AARYA.M.S.</td><td><span style='color:var(--text-secondary)'>B.E. ELECTRONICS AND COMMUNICATION ENGINEERING</span></td></tr>
+<tr><td>26</td><td><strong>71762204039</strong></td><td>PRASHANNA GOWSIGA S R</td><td><span style='color:var(--text-secondary)'>B.E. ELECTRONICS AND COMMUNICATION ENGINEERING</span></td></tr>
+<tr><td>27</td><td><strong>71762204050</strong></td><td>SHREE JAGANATHA BALAJI K</td><td><span style='color:var(--text-secondary)'>B.E. ELECTRONICS AND COMMUNICATION ENGINEERING</span></td></tr>
+<tr><td>28</td><td><strong>71762204060</strong></td><td>VIJAY AATHITHYAA.N.</td><td><span style='color:var(--text-secondary)'>B.E. ELECTRONICS AND COMMUNICATION ENGINEERING</span></td></tr>
+<tr><td>29</td><td><strong>71762204104</strong></td><td>MUGIL.M.</td><td><span style='color:var(--text-secondary)'>B.E. ELECTRONICS AND COMMUNICATION ENGINEERING</span></td></tr>
+</tbody>
+</table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Simple search functionality for the static HTML table
+        document.getElementById('search-input').addEventListener('input', function(e) {
+            const term = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('#students-table tbody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                if(text.includes(term)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

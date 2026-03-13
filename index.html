@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Data Visualization Dashboard</title>
+    <!-- Google Fonts for typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Plotly via CDN -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <!-- PapaParse via CDN for CSV Parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="header">
+            <h1>Not Interested Students Dashboard</h1>
+            <p>Interactive overview by department</p>
+        </header>
+
+        <section class="metrics-row">
+            <div class="metric-card">
+                <h3>Total Students</h3>
+                <p id="total-students">Loading...</p>
+            </div>
+            <div class="metric-card">
+                <h3>Total Departments</h3>
+                <p id="total-departments">Loading...</p>
+            </div>
+        </section>
+
+        <main class="main-content">
+            <div class="chart-container glass-panel">
+                <div id="department-bar-chart"></div>
+                <div id="chart-loader" class="loader">Loading Chart Data...</div>
+            </div>
+
+            <div class="table-container glass-panel">
+                <div class="table-header">
+                    <h2>Student List Directory</h2>
+                    <input type="text" id="search-input" placeholder="Search by name, roll, dept...">
+                </div>
+                <div class="table-wrapper">
+                    <table id="students-table">
+                        <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Roll Number</th>
+                                <th>Name of the Student</th>
+                                <th>Department</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Rows will be populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="table-loader" class="loader">Loading Table Data...</div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
